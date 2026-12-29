@@ -1,0 +1,29 @@
+name: Bug
+description: The plugin shows something wrong or nothing at all.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Your website
+      description: Do not post passwords or keys.
+      placeholder: |
+        - Version of the plugin:
+        - Version of WordPress and PHP:
+        - Theme:
+        - Settings > Kadenz > How the widget is loaded:
+        - Note that editors see in place of the widget, if any:
+    validations:
+      required: true

@@ -1,0 +1,81 @@
+/* Server rendered widget: the rules of the Kadenz widget, scoped to .kadenz-wp. */
+.kadenz-wp { display: block; }
+.kadenz-wp .k { box-sizing: border-box; margin: 0; container-type: inline-size; line-height: 1.45; text-align: left; letter-spacing: normal; text-transform: none; overflow-wrap: break-word; }
+.kadenz-wp .k *, .kadenz-wp .k *::before, .kadenz-wp .k *::after { box-sizing: border-box; }
+.kadenz-wp .k-dark, .kadenz-wp .k-light { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; background: var(--bg); color: var(--fg); padding: 12px; border-radius: var(--rad); }
+.kadenz-wp .k-dark { --bg: #1c1c1c; --veil: rgba(28, 28, 28, .94); --clear: rgba(28, 28, 28, 0); --fg: #f3f1ec; --mut: #bab4a6; --edge: #45423d; color-scheme: dark; }
+.kadenz-wp .k-light { --bg: #ffffff; --veil: rgba(255, 255, 255, .94); --clear: rgba(255, 255, 255, 0); --fg: #1f1d19; --mut: #5f5a4f; --edge: #ddd6c6; color-scheme: light; }
+.kadenz-wp .k-site { --mut: inherit; --edge: rgba(128, 128, 128, .5); font: inherit; color: inherit; }
+.kadenz-wp .k ul { list-style: none; margin: 0; padding: 0; }
+.kadenz-wp .k li { margin: 0; padding: 0; }
+.kadenz-wp .k [hidden] { display: none !important; }
+.kadenz-wp .k p { margin: 0; }
+.kadenz-wp .k a { color: inherit; text-decoration: none; }
+.kadenz-wp .k a:focus-visible, .kadenz-wp .k button:focus-visible { outline: 2px solid var(--acc-line); outline-offset: 2px; }
+.kadenz-wp .k .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kadenz-wp .k .strong { display: block; font-weight: 700; font-size: 1.5em; line-height: 1.1; font-family: "Antonio", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; text-transform: uppercase; }
+.kadenz-wp .k-site .strong { font-family: inherit; text-transform: none; font-size: 1.25em; }
+.kadenz-wp .k .mut { color: var(--mut); font-size: .875em; }
+.kadenz-wp .k .leaf { display: flex; flex-direction: column; align-items: center; min-width: 3.6em; padding: .35em .5em; line-height: 1.1; background: var(--acc); color: var(--on); border-radius: var(--rad); }
+.kadenz-wp .k .leaf b { font-size: 1.6em; }
+.kadenz-wp .k .leaf span { font-size: .75em; }
+.kadenz-wp .k .hole { display: block; margin-top: .6em; padding: .5em .7em; border: 2px dashed var(--acc-line); border-radius: var(--rad); }
+.kadenz-wp .k .hole b { display: block; font-size: 1.25em; color: var(--acc-text); }
+
+.kadenz-wp .k .posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14em), 1fr)); gap: 12px; }
+.kadenz-wp .k .card { display: flex; border: 1px solid var(--edge); border-radius: var(--rad); overflow: hidden; }
+.kadenz-wp .k .card.gap { border: 2px dashed var(--acc-line); }
+.kadenz-wp .k .card a { position: relative; display: flex; flex: 1; flex-direction: column; justify-content: flex-end; min-height: 18em; }
+.kadenz-wp .k .card .leaf { position: absolute; top: .7em; left: .7em; z-index: 1; }
+.kadenz-wp .k .card img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.kadenz-wp .k .card.gap img { filter: grayscale(1); opacity: .4; }
+.kadenz-wp .k .card .text { position: relative; display: block; padding: 3em .8em .8em; background: linear-gradient(var(--clear), var(--veil) 3em); }
+.kadenz-wp .k .card .acts, .kadenz-wp .k .card .foot { display: block; margin-top: .4em; }
+.kadenz-wp .k .card .foot { padding-top: .5em; border-top: 1px solid var(--edge); }
+.kadenz-wp .k-site .card a { justify-content: flex-start; min-height: 0; }
+.kadenz-wp .k-site .card .leaf { position: static; align-self: flex-start; margin: .7em .8em 0; }
+.kadenz-wp .k-site .card img { position: static; height: 9em; order: -1; }
+.kadenz-wp .k-site .card .text { padding: .6em .8em .8em; background: none; }
+
+.kadenz-wp .k .list li { border-top: 1px solid var(--edge); }
+.kadenz-wp .k .list li:first-child { border-top: 0; }
+.kadenz-wp .k .list li.gap { border: 2px dashed var(--acc-line); border-radius: var(--rad); margin-top: 8px; }
+.kadenz-wp .k .list a { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em; min-height: 44px; padding: .8em .4em; }
+.kadenz-wp .k .list .leaf { align-self: flex-start; }
+.kadenz-wp .k .list .main { flex: 1 1 12em; min-width: 0; }
+.kadenz-wp .k .list .foot { flex: 0 1 13em; }
+.kadenz-wp .k .list .acts, .kadenz-wp .k .list .main > span, .kadenz-wp .k .list .foot > span { display: block; }
+@container (max-width: 30em) { .kadenz-wp .k .list .foot { flex-basis: 100%; } }
+
+.kadenz-wp .k .profile { display: flex; flex-direction: column; align-items: flex-start; gap: .4em; padding: 1em; border: 1px solid var(--edge); border-radius: var(--rad); }
+.kadenz-wp .k .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .6em; padding: .5em 1.4em; border: 0; border-radius: var(--rad); background: var(--acc); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+.kadenz-wp .k .more { text-align: center; }
+.kadenz-wp .k .empty { padding: .6em 0; }
+.kadenz-wp .k .by { margin-top: .4em; font-size: .8125em; color: var(--mut); }
+.kadenz-wp .k .by a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .kadenz-wp .k * { transition: none !important; } }
+
+/* Without a shadow root, theme rules reach the widget. */
+.kadenz-wp .k img { max-width: none; margin: 0; border-radius: 0; }
+.kadenz-wp .k a { box-shadow: none; }
+.kadenz-wp .k li::marker { content: ""; }
+
+.kadenz-wp .kadenz-consent[hidden] { display: none; }
+/* Browsers draw a frame around a picture without an address. */
+.kadenz-wp .k img[data-kadenz-img]:not([src]) { visibility: hidden; }
+
+/* Themes colour p, li and a directly and add their own bullets and borders. */
+.kadenz-wp .k ul, .kadenz-wp .k li, .kadenz-wp .k p { color: inherit; font: inherit; }
+.kadenz-wp .k li::before, .kadenz-wp .k li::after { content: none; }
+.kadenz-wp .k a { border: 0; }
+.kadenz-wp :is(.k-dark, .k-light) :is(ul, li, p, a):not(.btn, .mut, .by) { color: inherit !important; }
+.kadenz-wp .k .by { color: var(--mut) !important; }
+/* Both together: a theme that sets only one of them would hide the label. */
+.kadenz-wp .k .btn, .kadenz-wp .k .btn:is(:hover, :active, :focus) { background: var(--acc) !important; color: var(--on) !important; }
+
+/* A container has no width of its own: in a flex row it would shrink away. */
+.kadenz-wp, .wp-block-kadenz-widget { min-width: min(100%, 18em); }
+
+/* The card cuts off what lies outside, so the link draws its ring inwards. */
+.kadenz-wp .k .card a:focus-visible { outline-offset: -4px; }
+.kadenz-wp .k .card:has(a:focus-visible) { outline: 2px solid var(--acc-line); outline-offset: 2px; }

@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kadenz/widget",
+	"version": "0.1.0",
+	"title": "Kadenz",
+	"category": "embed",
+	"icon": "calendar-alt",
+	"description": "Dates, open slots or a profile card from Kadenz.",
+	"keywords": [ "events", "dates", "concerts" ],
+	"textdomain": "kadenz",
+	"attributes": {
+		"slug": { "type": "string", "default": "" },
+		"show": { "type": "string", "default": "" },
+		"view": { "type": "string", "default": "" },
+		"theme": { "type": "string", "default": "" },
+		"accent": { "type": "string", "default": "" },
+		"radius": { "type": "string", "default": "" },
+		"count": { "type": "string", "default": "" },
+		"doors": { "type": "string", "default": "" },
+		"more": { "type": "string", "default": "" },
+		"lang": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js",
+	"editorStyle": "kadenz-widget"
+}
