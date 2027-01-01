@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The release runs the same checks first.
+  workflow_call:
+  # Newly known holes and new versions of WordPress show up without a change here.
+  schedule:
+    - cron: "30 5 * * 1"   # Monday 05:30 UTC
 
 # Reading the code is enough. No secrets, no self-hosted machines.
 permissions:
@@ -32,6 +37,11 @@ jobs:
           coverage: none
       - run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
       - run: composer update --no-interaction --no-progress
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: matrix.php == '7.4'
+        with:
+          name: lock
+          path: composer.lock
       - run: composer test
       - run: composer lint
         if: matrix.php == '8.3'
@@ -45,9 +55,26 @@ jobs:
         with:
           persist-credentials: false
       - run: for file in assets/*.js blocks/kadenz/*.js; do node --check "$file"; done
+      - run: python3 bin/release_notes.py > /dev/null
       - run: python3 bin/build.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: kadenz
           path: dist/kadenz.zip
           retention-days: 14
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 bin/build.py && unzip -q dist/kadenz.zip -d dist
+      # The checks of the plugin directory of WordPress, security among them,
+      # on exactly what websites get.
+      - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e  # v1.1.9
+        with:
+          build-dir: dist/kadenz
+          slug: kadenz

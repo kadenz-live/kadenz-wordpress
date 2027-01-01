@@ -24,7 +24,7 @@ class Kadenz_Test_State {
 	public static $version  = '7.2';
 
 	public static $block_styles = array();
-	public static $filter   = null;
+	public static $filter       = null;
 
 	public static $transients = array();
 	public static $response   = null;
@@ -58,7 +58,7 @@ class Kadenz_Test_State {
 		self::$version  = '7.2';
 
 		self::$block_styles = array();
-		self::$filter   = null;
+		self::$filter       = null;
 
 		self::$transients = array();
 		self::$response   = null;
