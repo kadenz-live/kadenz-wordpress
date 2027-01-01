@@ -36,12 +36,8 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
       - run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
-      - run: composer update --no-interaction --no-progress --with squizlabs/php_codesniffer:3.13.6 --with phpcsstandards/phpcsutils:1.2.3
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-        if: matrix.php == '7.4'
-        with:
-          name: lock
-          path: composer.lock
+      - run: composer install --no-interaction --no-progress
+      - run: composer audit --locked
       - run: composer test
       - run: composer lint
         if: matrix.php == '8.3'
@@ -78,3 +74,6 @@ jobs:
         with:
           build-dir: dist/kadenz
           slug: kadenz
+          # It objects to the header "Update URI". That stays as long as the plugin is not
+          # in the directory: a foreign plugin of the same name could be offered as an update.
+          exclude-checks: plugin_updater

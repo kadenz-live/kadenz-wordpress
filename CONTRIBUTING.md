@@ -3,7 +3,7 @@
 Bug reports and small fixes are welcome. Please open an issue first for anything larger, so that nobody works in vain. For security problems see [SECURITY.md](SECURITY.md).
 
 ```sh
-composer update
+composer install
 composer lint
 composer test
 python3 bin/build.py

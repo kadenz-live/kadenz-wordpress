@@ -1,7 +1,12 @@
 version: 2
 updates:
-  # Composer is left out: it holds only tools for the tests, without a lock
-  # file, and newer major versions of them no longer run on PHP 7.4.
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
+  # Only tools for the tests. Newer major versions no longer run on PHP 7.4, so
+  # plain updates are off (limit 0); security updates still come.
+  - package-ecosystem: composer
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 0

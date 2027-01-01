@@ -45,7 +45,7 @@ Bands show dates or their profile, venues and promoters also open slots, service
 ## Development
 
 ```sh
-composer update
+composer install
 composer lint
 composer test
 ```
