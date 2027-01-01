@@ -74,6 +74,3 @@ jobs:
         with:
           build-dir: dist/kadenz
           slug: kadenz
-          # It objects to the header "Update URI". That stays as long as the plugin is not
-          # in the directory: a foreign plugin of the same name could be offered as an update.
-          exclude-checks: plugin_updater

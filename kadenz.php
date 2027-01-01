@@ -2,12 +2,11 @@
 /**
  * Plugin Name:       Kadenz
  * Description:       Show your Kadenz dates, open slots or profile card on your WordPress site.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Kadenz
  * Author URI:        https://kadenz.live
- * Update URI:        https://github.com/kadenz-live/kadenz-wordpress
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain:       kadenz
@@ -18,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KADENZ_VERSION', '0.1.1' );
+define( 'KADENZ_VERSION', '0.1.2' );
 define( 'KADENZ_PLUGIN_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-options.php';
