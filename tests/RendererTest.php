@@ -206,6 +206,7 @@ class RendererTest extends TestCase {
 
 		$this->assertStringContainsString( 'href="https://kadenz.live/legal/datenschutz"', $html );
 		$this->assertStringContainsString( 'IP address', $html );
+		$this->assertStringContainsString( 'the address of this website', $html );
 	}
 
 	public function test_the_consent_box_can_report_a_failure() {

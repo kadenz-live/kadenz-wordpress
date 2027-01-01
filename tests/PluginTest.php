@@ -34,7 +34,7 @@ class PluginTest extends TestCase {
 		// The bootstrap has defined the constants already; only that warning is silenced.
 		@require dirname( __DIR__ ) . '/kadenz.php'; // phpcs:ignore WordPress.PHP.NoSilencedErrors
 
-		foreach ( array( 'init', 'admin_init', 'admin_menu', 'wp_enqueue_scripts', 'deactivate', Pictures::HOOK, 'update_option_kadenz_options' ) as $hook ) {
+		foreach ( array( 'init', 'admin_init', 'admin_menu', 'wp_enqueue_scripts', 'deactivate', Pictures::HOOK, 'update_option_kadenz_options', 'block_core_social_link_get_services', 'enqueue_block_editor_assets' ) as $hook ) {
 			$this->assertArrayHasKey( $hook, Kadenz_Test_State::$actions, $hook );
 		}
 		foreach ( Kadenz_Test_State::$actions as $callbacks ) {
@@ -54,5 +54,28 @@ class PluginTest extends TestCase {
 
 		$this->assertStringStartsWith( '<div class="wp-block-kadenz-widget">', Block::render( array( 'slug' => 'my-band' ) ) );
 		$this->assertSame( '', Block::render( array() ) );
+	}
+
+	public function test_updates_are_not_taken_from_the_directory() {
+		$this->assertMatchesRegularExpression(
+			'#^ \* Update URI:\s+https://github\.com/kadenz-live/kadenz-wordpress$#m',
+			file_get_contents( dirname( __DIR__ ) . '/kadenz.php' )
+		);
+	}
+
+	public function test_the_version_is_the_same_everywhere() {
+		$root = dirname( __DIR__ ) . '/';
+
+		foreach (
+			array(
+				'kadenz.php'                     => ' * Version:           ' . KADENZ_VERSION,
+				'readme.txt'                     => 'Stable tag: ' . KADENZ_VERSION,
+				'blocks/kadenz/block.json'       => '"version": "' . KADENZ_VERSION . '"',
+				'blocks/kadenz/editor.asset.php' => "'" . KADENZ_VERSION . "'",
+			) as $file => $expected
+		) {
+			$this->assertStringContainsString( $expected, file_get_contents( $root . $file ), $file );
+		}
+		$this->assertStringContainsString( "define( 'KADENZ_VERSION', '" . KADENZ_VERSION . "' );", file_get_contents( $root . 'kadenz.php' ) );
 	}
 }

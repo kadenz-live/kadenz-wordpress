@@ -24,10 +24,13 @@ class Pictures {
 	const MAX_TOTAL = 52428800; // All copies together.
 	const MAX_AGE   = 604800;   // A copy is fetched again after a week.
 	const EXPIRY    = 86400;    // Deleted if Kadenz has not confirmed it for a day.
-	const UNUSED    = 2592000;  // Deleted if no page has shown the widget for 30 days.
+	const UNUSED    = 172800;   // Deleted if no page has shown the widget for 2 days.
+	const TOUCH     = 43200;    // "shown" is renewed after half a day, so daily views keep the copies.
 	const TIMEOUT   = 3;
 	const BUDGET    = 4;        // Seconds one page may spend on fetching pictures.
 	const RETRY     = 600;      // Pause after a picture could not be fetched.
+	const PAUSE     = 60;       // Pause for all pictures while the storage is busy or down.
+	const PAUSE_KEY = 'kadenz_picture_pause';
 	const TYPES     = array(
 		'image/jpeg' => 'jpg',
 		'image/png'  => 'png',
@@ -159,6 +162,30 @@ class Pictures {
 	}
 
 	/**
+	 * Nothing would delete the copies while the plugin is off. WordPress calls
+	 * this once, so for a whole network every site has to be visited.
+	 *
+	 * @param bool $network_wide Whether the plugin is switched off for the network.
+	 */
+	public static function deactivate( $network_wide = false ) {
+		if ( ! $network_wide || ! is_multisite() ) {
+			self::delete_all();
+			return;
+		}
+		$sites = get_sites(
+			array(
+				'fields' => 'ids',
+				'number' => 0,
+			)
+		);
+		foreach ( $sites as $site ) {
+			switch_to_blog( $site );
+			self::delete_all();
+			restore_current_blog();
+		}
+	}
+
+	/**
 	 * Removes every copy, the folder, the list and the hourly task.
 	 */
 	public static function delete_all() {
@@ -196,7 +223,7 @@ class Pictures {
 		}
 
 		$lock = 'kadenz_img_' . $name;
-		if ( self::$spent >= self::BUDGET || get_transient( $lock ) ) {
+		if ( self::$spent >= self::BUDGET || get_transient( self::PAUSE_KEY ) || get_transient( $lock ) ) {
 			return null;
 		}
 		// Stays after a failure; others do not fetch the same picture meanwhile.
@@ -214,7 +241,12 @@ class Pictures {
 		);
 		self::$spent += microtime( true ) - $start;
 
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+		$code = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $code ) {
+			// No connection, busy or down: further pictures would only wait as well.
+			if ( 0 === $code || 429 === $code || $code >= 500 ) {
+				set_transient( self::PAUSE_KEY, 1, self::PAUSE );
+			}
 			return null;
 		}
 		$body = (string) wp_remote_retrieve_body( $response );
@@ -274,7 +306,7 @@ class Pictures {
 		$now   = time();
 
 		// Not a database write on every page view.
-		if ( $old && $old['files'] === $files && $now - $old['confirmed'] < 3600 && $now - $old['shown'] < 86400 ) {
+		if ( $old && $old['files'] === $files && $now - $old['confirmed'] < 3600 && $now - $old['shown'] < self::TOUCH ) {
 			return;
 		}
 		if ( ! $old && ! $files ) {

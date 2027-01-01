@@ -56,7 +56,7 @@ The only build step is the package: `python3 bin/build.py` writes `dist/kadenz.z
 
 ## Status
 
-Version 0.1.0 is the first release. It was tried on WordPress 7.2 (PHP 8.3) and 6.5.5 (PHP 8.1) with a simulated Kadenz and invented dates: block, shortcode, German and English, all three colour schemes, Kadenz unreachable, and the themes Twenty Twenty-One, Twenty Twenty-Four, Twenty Twenty-Five and Bandtheme. The plugin is not in the plugin directory of WordPress yet, so new versions have to be uploaded by hand.
+The current version is 0.1.1. The first release, 0.1.0, was tried on WordPress 7.2 (PHP 8.3) and 6.5.5 (PHP 8.1) with a simulated Kadenz and invented dates: block, shortcode, German and English, all three colour schemes, Kadenz unreachable, and the themes Twenty Twenty-One, Twenty Twenty-Four, Twenty Twenty-Five and Bandtheme. The plugin is not in the plugin directory of WordPress yet, so new versions have to be uploaded by hand.
 
 Security problems: see [SECURITY.md](SECURITY.md).
 

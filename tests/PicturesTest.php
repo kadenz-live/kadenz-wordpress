@@ -149,4 +149,110 @@ class PicturesTest extends TestCase {
 		$this->assertArrayNotHasKey( Pictures::OPTION, Kadenz_Test_State::$options );
 		$this->assertSame( array(), Kadenz_Test_State::$scheduled );
 	}
+
+	/**
+	 * @dataProvider storage_outages
+	 */
+	public function test_a_storage_outage_pauses_all_pictures( $code ) {
+		$this->two_pictures();
+		Kadenz_Test_State::$responses[ self::SOURCE ] = null === $code ? null : $this->answer( 'text/html', '', $code );
+
+		$this->render();
+
+		// The widget and the first picture only.
+		$this->assertCount( 2, Kadenz_Test_State::$requests );
+		$this->assertSame( Pictures::PAUSE, Kadenz_Test_State::$transients[ Pictures::PAUSE_KEY ]['ttl'] );
+	}
+
+	public function storage_outages() {
+		return array(
+			'no connection' => array( null ),
+			'busy'          => array( 429 ),
+			'down'          => array( 503 ),
+		);
+	}
+
+	public function test_a_missing_picture_does_not_pause_the_others() {
+		$this->two_pictures();
+		Kadenz_Test_State::$responses[ self::SOURCE ] = $this->answer( 'text/html', '', 404 );
+
+		$this->render();
+
+		$this->assertCount( 3, Kadenz_Test_State::$requests );
+		$this->assertArrayNotHasKey( Pictures::PAUSE_KEY, Kadenz_Test_State::$transients );
+	}
+
+	public function test_copies_are_shown_during_a_pause() {
+		$this->render();
+		set_transient( Pictures::PAUSE_KEY, 1, Pictures::PAUSE );
+
+		$this->assertStringContainsString( md5( self::SOURCE ) . '.png', $this->render() );
+	}
+
+	private function two_pictures() {
+		$second                      = self::SOURCE . 'd';
+		Kadenz_Test_State::$response = $this->answer( 'text/html', '<section class="k k-dark"><img src="' . self::SOURCE . '" alt=""><img src="' . $second . '" alt=""></section>' );
+
+		Kadenz_Test_State::$responses[ $second ] = $this->answer( 'image/png', self::PNG );
+	}
+
+	// As if the last page view lay this long ago.
+	private function last_shown( $seconds ) {
+		foreach ( Kadenz_Test_State::$options[ Pictures::OPTION ] as &$entry ) {
+			$entry['shown'] = time() - $seconds;
+		}
+		unset( $entry );
+	}
+
+	public function test_a_daily_view_renews_shown() {
+		$this->render();
+		$this->last_shown( 86400 - 60 );
+
+		$this->render();
+
+		$entry = current( Kadenz_Test_State::$options[ Pictures::OPTION ] );
+		$this->assertGreaterThan( time() - 60, $entry['shown'] );
+	}
+
+	public function test_copies_stay_within_two_days_and_go_afterwards() {
+		$this->render();
+		$this->last_shown( Pictures::UNUSED - 60 );
+		Pictures::sweep();
+		$this->assertFileExists( $this->copy() );
+
+		$this->last_shown( Pictures::UNUSED + 60 );
+		Pictures::sweep();
+		$this->assertFileDoesNotExist( $this->copy() );
+	}
+
+	public function test_deactivation_for_a_network_removes_the_copies_of_every_site() {
+		Kadenz_Test_State::$sites = array( 1, 2 );
+		$this->render();
+		switch_to_blog( 2 );
+		$this->render();
+		$second = Kadenz_Test_State::$uploads . '/sites/2/kadenz-pictures';
+		$this->assertDirectoryExists( $second );
+		restore_current_blog();
+
+		Pictures::deactivate( true );
+
+		$this->assertFileDoesNotExist( $this->copy() );
+		$this->assertDirectoryDoesNotExist( $second );
+		$this->assertSame( 1, Kadenz_Test_State::$site );
+	}
+
+	public function test_deactivation_of_one_site_leaves_the_others() {
+		Kadenz_Test_State::$sites = array( 1, 2 );
+		switch_to_blog( 2 );
+		$this->render();
+		$second = Kadenz_Test_State::$uploads . '/sites/2/kadenz-pictures';
+		restore_current_blog();
+
+		Pictures::deactivate( false );
+
+		$this->assertDirectoryExists( $second );
+		switch_to_blog( 2 );
+		Pictures::delete_all();
+		restore_current_blog();
+	}
 }

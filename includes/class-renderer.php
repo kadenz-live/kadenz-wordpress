@@ -304,7 +304,7 @@ class Renderer {
 	 */
 	private static function consent( $src ) {
 		return '<div class="kadenz-consent" data-kadenz-src="' . esc_attr( $src ) . '">'
-			. '<p>' . esc_html__( 'This content comes from kadenz.live. When you load it, your IP address and details about your browser go to Kadenz and its providers (Hetzner, Cloudflare).', 'kadenz' ) . ' '
+			. '<p>' . esc_html__( 'This content comes from kadenz.live. When you load it, your IP address, details about your browser and the address of this website go to Kadenz and its providers (Hetzner, Cloudflare).', 'kadenz' ) . ' '
 			. '<a href="https://kadenz.live/legal/datenschutz">' . esc_html__( 'Privacy policy of Kadenz', 'kadenz' ) . '</a></p>'
 			. '<button type="button" data-kadenz-load>' . esc_html__( 'Load content', 'kadenz' ) . '</button>'
 			// Filled by assets/consent.js, so that screen readers announce it.
