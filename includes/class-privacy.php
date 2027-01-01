@@ -31,7 +31,7 @@ class Privacy {
 				$paragraphs[] = __( 'Pictures are loaded only after you click the button. Your browser then transfers your IP address and details about your browser (user agent) to Kadenz and its providers: Hetzner (storage of the pictures, Germany) and Cloudflare (delivery of kadenz.live).', 'kadenz' );
 			}
 		} else {
-			$paragraphs = array( $intro . ' ' . __( 'When such content is loaded, your browser connects to Kadenz and transfers your IP address, details about your browser (user agent) and, depending on your browser and this website, the address of this website (referrer). Recipients are Kadenz and its providers: Hetzner (hosting and storage of the pictures, Germany) and Cloudflare (delivery of kadenz.live).', 'kadenz' ) );
+			$paragraphs = array( $intro . ' ' . __( 'When such content is loaded, your browser connects to Kadenz and transfers your IP address, details about your browser (user agent) and the address of this website. Recipients are Kadenz and its providers: Hetzner (hosting and storage of the pictures, Germany) and Cloudflare (delivery of kadenz.live).', 'kadenz' ) );
 			if ( $settings['click'] ) {
 				$paragraphs[] = __( 'This happens only after you click the button.', 'kadenz' );
 			}

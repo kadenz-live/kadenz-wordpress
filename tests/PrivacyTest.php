@@ -29,4 +29,12 @@ class PrivacyTest extends TestCase {
 
 		$this->assertStringContainsString( 'stored on this website', Kadenz_Test_State::$privacy );
 	}
+
+	public function test_the_embed_line_names_the_address_of_the_website() {
+		Kadenz_Test_State::$option = array( 'mode' => 'script' );
+
+		Privacy::register();
+
+		$this->assertStringContainsString( 'the address of this website', Kadenz_Test_State::$privacy );
+	}
 }

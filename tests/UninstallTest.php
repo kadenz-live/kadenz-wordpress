@@ -8,12 +8,6 @@
 use Kadenz\Embed\Pictures;
 use PHPUnit\Framework\TestCase;
 
-if ( ! function_exists( 'is_multisite' ) ) {
-	function is_multisite() {
-		return false;
-	}
-}
-
 /**
  * Records the queries.
  */

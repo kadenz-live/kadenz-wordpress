@@ -6,7 +6,7 @@
  */
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'KADENZ_VERSION', '0.1.0' );
+define( 'KADENZ_VERSION', '0.1.1' );
 define( 'KADENZ_PLUGIN_FILE', dirname( __DIR__ ) . '/kadenz.php' );
 
 /**
@@ -21,7 +21,10 @@ class Kadenz_Test_State {
 	public static $is_feed  = false;
 	public static $enqueued = array();
 	public static $styles   = array();
-	public static $filter   = null;
+	public static $version  = '7.2';
+
+	public static $block_styles = array();
+	public static $filter       = null;
 
 	public static $transients = array();
 	public static $response   = null;
@@ -38,6 +41,11 @@ class Kadenz_Test_State {
 	public static $post      = null;
 	public static $privacy   = '';
 
+	// Sites of a network; empty stands for a single site.
+	public static $sites    = array();
+	public static $site     = 1;
+	public static $previous = array();
+
 	public static function reset() {
 		self::$option   = array();
 		self::$options  = array();
@@ -47,7 +55,10 @@ class Kadenz_Test_State {
 		self::$is_feed  = false;
 		self::$enqueued = array();
 		self::$styles   = array();
-		self::$filter   = null;
+		self::$version  = '7.2';
+
+		self::$block_styles = array();
+		self::$filter       = null;
 
 		self::$transients = array();
 		self::$response   = null;
@@ -62,6 +73,10 @@ class Kadenz_Test_State {
 		self::$errors    = array();
 		self::$post      = null;
 		self::$privacy   = '';
+
+		self::$sites    = array();
+		self::$site     = 1;
+		self::$previous = array();
 	}
 }
 
@@ -101,6 +116,15 @@ function wp_enqueue_script( $handle ) {
 }
 function wp_enqueue_style( $handle ) {
 	Kadenz_Test_State::$styles[] = $handle;
+}
+function wp_enqueue_block_style( $block, $args ) {
+	Kadenz_Test_State::$block_styles[ $block ] = $args;
+}
+function get_bloginfo( $show ) {
+	return 'version' === $show ? Kadenz_Test_State::$version : '';
+}
+function add_filter( $hook, $callback, $priority = 10, $args = 1 ) {
+	add_action( $hook, $callback, $priority, $args );
 }
 function apply_filters( $hook, $value, ...$args ) {
 	return Kadenz_Test_State::$filter ? call_user_func( Kadenz_Test_State::$filter, $value, ...$args ) : $value;
@@ -218,10 +242,23 @@ function wp_kses( $html, $allowed, $protocols ) {
 
 function wp_upload_dir( $time = null, $create = true ) {
 	return array(
-		'basedir' => Kadenz_Test_State::$uploads,
+		'basedir' => Kadenz_Test_State::$uploads . ( 1 === Kadenz_Test_State::$site ? '' : '/sites/' . Kadenz_Test_State::$site ),
 		'baseurl' => 'https://band.example/wp-content/uploads',
 		'error'   => false,
 	);
+}
+function is_multisite() {
+	return array() !== Kadenz_Test_State::$sites;
+}
+function get_sites( $args ) {
+	return Kadenz_Test_State::$sites;
+}
+function switch_to_blog( $site ) {
+	Kadenz_Test_State::$previous[] = Kadenz_Test_State::$site;
+	Kadenz_Test_State::$site       = $site;
+}
+function restore_current_blog() {
+	Kadenz_Test_State::$site = array_pop( Kadenz_Test_State::$previous );
 }
 function set_url_scheme( $url ) {
 	return $url;
@@ -252,7 +289,7 @@ function wp_clear_scheduled_hook( $hook ) {
 	unset( Kadenz_Test_State::$scheduled[ $hook ] );
 }
 
-foreach ( array( 'options', 'fragment', 'fetcher', 'pictures', 'renderer', 'shortcode', 'settings-page', 'privacy' ) as $kadenz_file ) {
+foreach ( array( 'options', 'fragment', 'fetcher', 'pictures', 'renderer', 'shortcode', 'social-icon', 'settings-page', 'privacy' ) as $kadenz_file ) {
 	$kadenz_path = dirname( __DIR__ ) . '/includes/class-' . $kadenz_file . '.php';
 	if ( is_file( $kadenz_path ) ) {
 		require_once $kadenz_path;

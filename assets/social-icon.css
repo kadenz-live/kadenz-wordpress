@@ -1,0 +1,4 @@
+:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-kadenz {
+	background-color: #1b1b1b;
+	color: #f4f2ec;
+}

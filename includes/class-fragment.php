@@ -106,7 +106,7 @@ class Fragment {
 	 */
 	public static function is_allowed_url( $url, array $bases ) {
 		$url = (string) $url;
-		if ( ! preg_match( '~\Ahttps://[a-z0-9.-]+/[^\x00-\x20\x7f\\\\]*\z~', $url )
+		if ( ! preg_match( '~\Ahttps://[a-z0-9.-]+/[^\x00-\x20\x7f\\\\\[\]]*\z~', $url )
 			// Browsers resolve dot segments, also encoded ones, after this check.
 			|| preg_match( '~(?:/|%2f)(?:\.|%2e){1,2}(?:/|%2f|[?#]|\z)~i', $url ) ) {
 			return false;
@@ -132,7 +132,7 @@ class Fragment {
 		}
 		foreach ( $parts as $index => $part ) {
 			// Odd entries are tags, even ones text.
-			$parts[ $index ] = $index % 2 ? self::tag( $part ) : str_replace( array( '<', '>' ), array( '&lt;', '&gt;' ), $part );
+			$parts[ $index ] = $index % 2 ? self::tag( $part ) : self::without_brackets( str_replace( array( '<', '>' ), array( '&lt;', '&gt;' ), $part ) );
 		}
 		return implode( '', $parts );
 	}
@@ -179,7 +179,7 @@ class Fragment {
 				continue;
 			}
 			// Encodes everything again, so the browser reads exactly the value checked above.
-			$seen[ $key ] = ' ' . $key . '="' . htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' ) . '"';
+			$seen[ $key ] = ' ' . $key . '="' . self::without_brackets( htmlspecialchars( $value, ENT_QUOTES, 'UTF-8' ) ) . '"';
 		}
 
 		// In the order of the allow list: wp_kses of WordPress 7.2 returns another
@@ -189,5 +189,16 @@ class Fragment {
 			$out .= isset( $seen[ $key ] ) ? $seen[ $key ] : '';
 		}
 		return $out . '>';
+	}
+
+	/**
+	 * WordPress looks for shortcodes in the finished page. As character
+	 * references, square brackets are shown as text and start none.
+	 *
+	 * @param string $encoded Text or attribute value, already encoded.
+	 * @return string
+	 */
+	private static function without_brackets( $encoded ) {
+		return str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $encoded );
 	}
 }

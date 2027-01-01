@@ -99,4 +99,21 @@ class FragmentTest extends TestCase {
 		$this->assertStringStartsWith( '<section class="k k-dark" lang="en" aria-label="Dates">', $html );
 		$this->assertStringContainsString( '<li class="row" hidden>', $html );
 	}
+
+	public function test_square_brackets_are_shown_as_text() {
+		$html = $this->clean( '<p class="[a]">[gallery] &#091;kept&#093;</p><img src="https://kadenz.live/k" alt="[audio] &#91;video&#93;">' );
+
+		$this->assertStringNotContainsString( '[', $html );
+		$this->assertStringNotContainsString( ']', $html );
+		$this->assertStringContainsString( '<p class="&#091;a&#093;">&#091;gallery&#093; &#091;kept&#093;</p>', $html );
+		$this->assertStringContainsString( 'alt="&#091;audio&#093; &#091;video&#093;"', $html );
+	}
+
+	public function test_addresses_with_square_brackets_are_refused() {
+		foreach ( array( 'https://kadenz.live/[x', 'https://kadenz.live/x]' ) as $url ) {
+			$this->assertFalse( Fragment::is_allowed_url( $url, Fragment::LINK_BASES ), $url );
+			$this->assertSame( '<section class="k"><a>x</a></section>', $this->clean( '<a href="' . $url . '">x</a>' ) );
+		}
+		$this->assertSame( '<section class="k"><a>x</a></section>', $this->clean( '<a href="https://kadenz.live/&#91;x&#93;">x</a>' ) );
+	}
 }

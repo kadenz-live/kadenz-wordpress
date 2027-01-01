@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kadenz 0.1.0\n"
+"Project-Id-Version: Kadenz 0.1.1\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -27,8 +27,8 @@ msgid "Pictures are loaded only after you click the button. Your browser then tr
 msgstr "Bilder werden erst geladen, nachdem Du auf den Button geklickt hast. Dein Browser überträgt dann Deine IP-Adresse und Angaben zum Browser (User-Agent) an Kadenz und dessen Anbieter: Hetzner (Speicherung der Bilder, Deutschland) und Cloudflare (Auslieferung von kadenz.live)."
 
 #: includes/class-privacy.php:34
-msgid "When such content is loaded, your browser connects to Kadenz and transfers your IP address, details about your browser (user agent) and, depending on your browser and this website, the address of this website (referrer). Recipients are Kadenz and its providers: Hetzner (hosting and storage of the pictures, Germany) and Cloudflare (delivery of kadenz.live)."
-msgstr "Beim Laden solcher Inhalte verbindet sich Dein Browser mit Kadenz und überträgt Deine IP-Adresse, Angaben zum Browser (User-Agent) und, je nach Browser und Website, die Adresse dieser Website (Referrer). Empfänger sind Kadenz und dessen Anbieter: Hetzner (Hosting und Speicherung der Bilder, Deutschland) und Cloudflare (Auslieferung von kadenz.live)."
+msgid "When such content is loaded, your browser connects to Kadenz and transfers your IP address, details about your browser (user agent) and the address of this website. Recipients are Kadenz and its providers: Hetzner (hosting and storage of the pictures, Germany) and Cloudflare (delivery of kadenz.live)."
+msgstr "Beim Laden solcher Inhalte verbindet sich Dein Browser mit Kadenz und überträgt Deine IP-Adresse, Angaben zum Browser (User-Agent) und die Adresse dieser Website. Empfänger sind Kadenz und dessen Anbieter: Hetzner (Hosting und Speicherung der Bilder, Deutschland) und Cloudflare (Auslieferung von kadenz.live)."
 
 #: includes/class-privacy.php:36
 msgid "This happens only after you click the button."
@@ -45,7 +45,7 @@ msgstr "Kadenz: Es gibt kein öffentliches Profil mit diesem Namen. Diesen Hinwe
 #. translators: %s: technical reason, for example HTTP 429.
 #: includes/class-renderer.php:137
 msgid "Kadenz: the content could not be loaded (%s). Visitors see nothing here. Only people who can edit this site see this note."
-msgstr "Kadenz: Der Inhalt konnte nicht geladen werden (%s). Besucher:innen sehen hier nichts. Diesen Hinweis sieht nur, wer diese Website bearbeiten darf."
+msgstr "Kadenz: Der Inhalt konnte nicht geladen werden (%s). Besucher sehen hier nichts. Diesen Hinweis sieht nur, wer diese Website bearbeiten darf."
 
 #: includes/class-renderer.php:200
 msgid "Kadenz: the widget is not available. Kadenz answered in a form this version of the plugin does not know. Only people who can edit this site see this note."
@@ -65,8 +65,8 @@ msgid "Load pictures"
 msgstr "Bilder laden"
 
 #: includes/class-renderer.php:307
-msgid "This content comes from kadenz.live. When you load it, your IP address and details about your browser go to Kadenz and its providers (Hetzner, Cloudflare)."
-msgstr "Dieser Inhalt kommt von kadenz.live. Wenn Du ihn lädst, erhalten Kadenz und dessen Anbieter (Hetzner, Cloudflare) Deine IP-Adresse und Angaben zu Deinem Browser."
+msgid "This content comes from kadenz.live. When you load it, your IP address, details about your browser and the address of this website go to Kadenz and its providers (Hetzner, Cloudflare)."
+msgstr "Dieser Inhalt kommt von kadenz.live. Wenn Du ihn lädst, erhalten Kadenz und dessen Anbieter (Hetzner, Cloudflare) Deine IP-Adresse, Angaben zu Deinem Browser und die Adresse dieser Website."
 
 #: includes/class-renderer.php:309
 msgid "Load content"
@@ -100,7 +100,7 @@ msgstr "So wird das Widget geladen"
 
 #: includes/class-settings-page.php:98
 msgid "By this website: your server fetches the content from Kadenz. Embed line: the visitor's browser loads it from kadenz.live; use this if your server may not make outgoing requests."
-msgstr "Über diese Website: Dein Server holt die Inhalte bei Kadenz. Einbettungszeile: Der Browser der Besucher:innen lädt sie von kadenz.live. Nimm sie, wenn Dein Server keine ausgehenden Anfragen stellen darf."
+msgstr "Über diese Website: Dein Server holt die Inhalte bei Kadenz. Einbettungszeile: Der Browser der Besucher lädt sie von kadenz.live. Nimm sie, wenn Dein Server keine ausgehenden Anfragen stellen darf."
 
 #: includes/class-settings-page.php:100
 msgid "By this website (recommended)"
@@ -116,7 +116,7 @@ msgstr "Bilder"
 
 #: includes/class-settings-page.php:107
 msgid "Only for \"By this website\". Copies: your server fetches the pictures once, stores them in the uploads folder and delivers them itself. On click: visitors see a button, and their browser loads the pictures from Kadenz only after they click it."
-msgstr "Nur bei „Über diese Website“. Kopien: Dein Server holt die Bilder einmal, speichert sie im Upload-Ordner und liefert sie selbst aus. Per Klick: Besucher:innen sehen einen Button, und erst nach dem Klick lädt ihr Browser die Bilder von Kadenz."
+msgstr "Nur bei „Über diese Website“. Kopien: Dein Server holt die Bilder einmal, speichert sie im Upload-Ordner und liefert sie selbst aus. Per Klick: Besucher sehen einen Button, und erst nach dem Klick lädt ihr Browser die Bilder von Kadenz."
 
 #: includes/class-settings-page.php:109
 msgid "Copies on this website (recommended)"
@@ -143,7 +143,7 @@ msgstr "Anzeigen"
 
 #: includes/class-settings-page.php:121
 msgid "Open slots are for venues and promoters. Service providers always get their profile card."
-msgstr "Offene Slots gibt es für Venues und Veranstalter:innen. Dienstleister bekommen immer ihre Profilkarte."
+msgstr "Offene Slots gibt es für Venues und Veranstalter. Dienstleister bekommen immer ihre Profilkarte."
 
 #: includes/class-settings-page.php:123
 #: blocks/kadenz/editor.js:107
@@ -247,7 +247,7 @@ msgstr "Einbettungszeile: erst nach Klick laden"
 
 #: includes/class-settings-page.php:184
 msgid "Visitors see a button first. Nothing is loaded from kadenz.live before they click it."
-msgstr "Besucher:innen sehen zuerst einen Knopf. Vor dem Klick wird nichts von kadenz.live geladen."
+msgstr "Besucher sehen zuerst einen Knopf. Vor dem Klick wird nichts von kadenz.live geladen."
 
 #: includes/class-settings-page.php:193
 msgid "Use the block \"Kadenz\" or the shortcode [kadenz]. Values set there replace these defaults."
