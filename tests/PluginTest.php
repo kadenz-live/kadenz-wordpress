@@ -56,11 +56,8 @@ class PluginTest extends TestCase {
 		$this->assertSame( '', Block::render( array() ) );
 	}
 
-	public function test_updates_are_not_taken_from_the_directory() {
-		$this->assertMatchesRegularExpression(
-			'#^ \* Update URI:\s+https://github\.com/kadenz-live/kadenz-wordpress$#m',
-			file_get_contents( dirname( __DIR__ ) . '/kadenz.php' )
-		);
+	public function test_updates_come_from_the_directory() {
+		$this->assertStringNotContainsString( 'Update URI', file_get_contents( dirname( __DIR__ ) . '/kadenz.php' ) );
 	}
 
 	public function test_the_version_is_the_same_everywhere() {

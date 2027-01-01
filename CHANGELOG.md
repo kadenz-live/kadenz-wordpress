@@ -2,6 +2,10 @@
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2027-01-01
+
+- No update address of its own any more: the plugin goes into the plugin directory of WordPress, and updates come from there.
+
 ## [0.1.1] - 2027-01-01
 
 ### Added

@@ -6,7 +6,7 @@
  */
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'KADENZ_VERSION', '0.1.1' );
+define( 'KADENZ_VERSION', '0.1.2' );
 define( 'KADENZ_PLUGIN_FILE', dirname( __DIR__ ) . '/kadenz.php' );
 
 /**

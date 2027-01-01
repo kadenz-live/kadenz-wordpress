@@ -4,7 +4,7 @@ Tags: events, concerts, band, venue, embed
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -78,6 +78,9 @@ kadenz.live is delivered through Cloudflare, which receives the same data as Kad
 Open the page while signed in as an editor: a note names the reason. Check the profile name; the profile has to be public on Kadenz. In the default mode your server has to reach https://kadenz.live; if it may not, choose "Embed line". With the embed line, a content security policy has to allow kadenz.live, and plugins that combine or move scripts must leave the script where it is, because the widget draws itself at that place.
 
 == Changelog ==
+
+= 0.1.2 =
+* Ready for the plugin directory of WordPress: updates come from there.
 
 = 0.1.1 =
 * The core block "Social Icons" offers Kadenz (WordPress 6.9 or later).
